@@ -1,61 +1,30 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App.tsx';
-import './index.css';
+import App from './App';
 
-// 1. Importaciones necesarias de MUI
+// 1. Importaciones para Redux
+import { Provider } from 'react-redux';
+import { store } from './store/index';
+
+// 2. Importaciones para el Tema de MUI
+// Asegúrate de que la ruta a tu proveedor de tema sea correcta
+import { ProveedorTema } from './tema/ProveedorTema'; 
 import CssBaseline from '@mui/material/CssBaseline';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
 
-const miTemaOscuro = createTheme({
-  palette: {
-    mode: 'dark', // Esto activa el modo oscuro
-    primary: {
-      main: '#3399ff', // Un azul brillante
-      contrastText: '#000000',
-    },
-    secondary: {
-      main: '#00e6b8', // Un verde azulado 
-      contrastText: '#000000',
-    },
-    background: {
-      default: '#121212', // Fondo oscuro estándar
-      paper: '#1e1e1e', // Fondo para "hojas" como tarjetas o menús
-    },
-    text: {
-      primary: '#ffffff', // Texto principal blanco
-      secondary: '#b3b3b3', // Texto secundario gris claro
-    },
-  },
-  typography: {
-    fontFamily: [
-      '-apple-system',
-      'BlinkMacSystemFont',
-      '"Segoe UI"',
-      'Roboto',
-      '"Helvetica Neue"',
-      'Arial',
-      'sans-serif',
-    ].join(','),
-    h1: {
-      fontSize: '2.5rem',
-      fontWeight: 700,
-    },
-    h2: {
-      fontSize: '2rem',
-      fontWeight: 600,
-    },
-  },
-});
-
-// 3. Aquí renderizamos la aplicación
+// Renderiza la aplicación en el DOM
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    {/* 4. Envolvemos la aplicación con el ThemeProvider */}
-    {/* Le pasamos nuestro tema en la prop "theme" */}
-    <ThemeProvider theme={miTemaOscuro}>
-      <CssBaseline /> {/* Esto aplica el fondo oscuro y normaliza el CSS */}
-      <App />
-    </ThemeProvider>
+    
+    {/* 3. El Provider de Redux envuelve todo */}
+    <Provider store={store}>
+      
+      {/* 4. El ProveedorTema de MUI envuelve la App */}
+      <ProveedorTema>
+        <CssBaseline /> {/* Normaliza los estilos CSS */}
+        <App /> {/* Tu aplicación principal */}
+      </ProveedorTema>
+      
+    </Provider>
+    
   </React.StrictMode>,
 );

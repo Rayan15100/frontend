@@ -3,6 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { Box, TextField, Button, Typography, Alert, Container } from '@mui/material';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 
+// 1. Importaciones de Redux
+import { useDispatch } from 'react-redux'; 
+import { authActions } from '../store/authSlice';
+
 // Definimos las credenciales "correctas"
 const bduser = 'rayan'; // O tu usuario
 const bdpasswd = '1234';   // O tu contraseña
@@ -12,20 +16,30 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   
-  // Hook para la navegación
   const navigate = useNavigate();
+  // 2. Inicializar el hook useDispatch
+  const dispatch = useDispatch();
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     // Evita que la página se recargue
-    e.preventDefault(); 
+    e.preventDefault();
 
     // Comprobamos las credenciales
     if (usuario === bduser && password === bdpasswd) {
-      // Si son correctas, navegamos a /home
-      navigate('/home'); 
+      
+      // 3. Despachar la acción de login al store de Redux
+      // Enviamos el nombre de usuario y un rol 
+      dispatch(authActions.login({
+        name: usuario, // 'usuario' es el valor del state
+        rol: 'administrador' 
+      }));
+
+      // 4. Navegar a /home (después de guardar en Redux)
+      navigate('/home');
+
     } else {
       // Si son incorrectas, mostramos un error
-      setError('Usuario y/o contraseña incorrectos'); 
+      setError('Usuario y/o contraseña incorrectos');
     }
   };
 
@@ -46,7 +60,7 @@ export default function Login() {
         <Box component="form" onSubmit={handleSubmit} sx={{ mt: 1 }}>
           <TextField
             margin="normal"
-            required 
+            required
             fullWidth
             id="usuario"
             label="Usuario"
@@ -57,7 +71,7 @@ export default function Login() {
           />
           <TextField
             margin="normal"
-            required 
+            required
             fullWidth
             name="password"
             label="Contraseña"
@@ -75,7 +89,7 @@ export default function Login() {
           )}
           
           <Button
-            type="submit" 
+            type="submit"
             fullWidth
             variant="contained"
             sx={{ mt: 3, mb: 2 }}
