@@ -1,65 +1,89 @@
-import React from 'react';
-// 1. Importa 'Box' junto al resto
-import { Typography, Container, Button, Stack, Box } from '@mui/material';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Box, TextField, Button, Typography, Alert, Container } from '@mui/material';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 
-const Login: React.FC = () => {
+// Definimos las credenciales "correctas"
+const bduser = 'rayan'; // O tu usuario
+const bdpasswd = '1234';   // O tu contraseña
+
+export default function Login() {
+  const [usuario, setUsuario] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  
+  // Hook para la navegación
+  const navigate = useNavigate();
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    // Evita que la página se recargue
+    e.preventDefault(); 
+
+    // Comprobamos las credenciales
+    if (usuario === bduser && password === bdpasswd) {
+      // Si son correctas, navegamos a /home
+      navigate('/home'); 
+    } else {
+      // Si son incorrectas, mostramos un error
+      setError('Usuario y/o contraseña incorrectos'); 
+    }
+  };
+
   return (
-    // 2. Añade el componente Box aquí para que actúe como la etiqueta <main>
-    <Box component="main">
-      <Container sx={{ paddingTop: 4 }}>
-        
-        <Typography variant="h1" color="primary">
-          Página de Login de Rayan Naim
+    <Container component="main" maxWidth="xs">
+      <Box
+        sx={{
+          marginTop: 8,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+        }}
+      >
+        <LockOutlinedIcon sx={{ m: 1 }} />
+        <Typography component="h1" variant="h5">
+          Sistema de acceso
         </Typography>
-        
-        <Typography variant="h2" color="secondary" sx={{ marginTop: 2 }}>
-          Prueba de tema (h2)
-        </Typography>
-        
-        {/* ... (El resto de tu código de Typography y Buttons queda igual) ... */}
-
-        <Typography variant="h3" color="text.primary" sx={{ marginTop: 2 }}>
-          Prueba de tema (h3)
-        </Typography>
-        
-        <Typography variant="subtitle1" color="text.secondary">
-          Prueba de subtítulo (subtitle1)
-        </Typography>
-        
-        <Typography variant="body1" color="text.primary">
-          Prueba de cuerpo de texto (body1). Este es el color por defecto.
-        </Typography>
-        
-        <Typography variant="caption" color="error">
-          Prueba de caption (caption) con color 'error'.
-        </Typography>
-
-        <Stack spacing={2} direction="row" sx={{ marginTop: 4 }}>
+        <Box component="form" onSubmit={handleSubmit} sx={{ mt: 1 }}>
+          <TextField
+            margin="normal"
+            required 
+            fullWidth
+            id="usuario"
+            label="Usuario"
+            name="usuario"
+            autoFocus
+            value={usuario}
+            onChange={(e) => setUsuario(e.target.value)}
+          />
+          <TextField
+            margin="normal"
+            required 
+            fullWidth
+            name="password"
+            label="Contraseña"
+            type="password"
+            id="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
           
-          <Button variant="text" color="primary">
-            Text (Primary)
-          </Button>
+          {/* Muestra la alerta de error si existe */}
+          {error && (
+            <Alert severity="error" sx={{ mt: 2, width: '100%' }}>
+              {error}
+            </Alert>
+          )}
           
-          <Button variant="contained" color="secondary">
-            Contained (Secondary)
+          <Button
+            type="submit" 
+            fullWidth
+            variant="contained"
+            sx={{ mt: 3, mb: 2 }}
+          >
+            Acceder
           </Button>
-          
-          <Button variant="outlined" color="primary">
-            Outlined (Primary)
-          </Button>
-          
-          <Button variant="contained" color="success">
-            Success
-          </Button>
-          
-          <Button variant="outlined" color="error">
-            Error
-          </Button>
-
-        </Stack>
-      </Container>
-    </Box> // 3. Cierra el componente Box
+        </Box>
+      </Box>
+    </Container>
   );
-};
-
-export default Login;
+}
